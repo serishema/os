@@ -9,7 +9,7 @@
 //	unsigned int Height;
 //	unsigned int PixelsPerScanLine;
 //} Framebuffer;
-#include "..\gnu-efi\boot\bootparams.h"
+#include "../edk2/ukboot/bootparams.h"
 
 extern void InitConsole(Framebuffer* fb_ptr, PSF1_FONT* font);
 extern void ClearConsole(uint32_t clearColor);

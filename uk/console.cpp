@@ -3,7 +3,7 @@
 				 started.
 */
 #include <stdint.h>
-#include "../gnu-efi/boot/bootparams.h"
+#include "../edk2/ukboot/bootparams.h"
 #include "console.h"
 
 Framebuffer* fb;
