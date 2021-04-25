@@ -181,7 +181,7 @@ inline void populate_interrupt_gate(IDT_Entry* idt, uint16_t intno, void* ISRAdd
 extern "C" void KeEnableInterrupts();
 /* Call this after load_gdt in early startup.
 */
-void KeInitalizeInterrupts() {
+extern "C" void KeInitalizeInterrupts() {
 	// clear the entire IDT to zero before we
 	// begin so the present bits are clear
 	// on unused entires.
