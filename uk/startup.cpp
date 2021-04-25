@@ -1,8 +1,9 @@
 
-#include "../gnu-efi/boot/bootparams.h"
+#include "../edk2/ukboot/bootparams.h"
 #include "console.h"
 #include "physmem.h"
 #include "paging.h"
+#include "heap.h"
 #include <intrin.h>
 
 void PrintSerial(const char* str);
@@ -34,7 +35,7 @@ void PrintSerialUIntHex(uint64_t value) {
 
 
 extern "C" void load_gdt(void);
-extern void KeInitalizeInterrupts();
+extern "C" void KeInitalizeInterrupts();
 
 extern "C" {
 
@@ -42,6 +43,12 @@ extern "C" {
 		Framebuffer* fb = &kParams->fb;
 		load_gdt(); // note: interrupts are disabled after return from load_gdt
 		KeInitalizeInterrupts();
+		MmInitalizeHeap(kParams->StartOfKernelHeap, kParams->InitalHeapSize);
+		PrintSerial("Kernel Started\r\n");
+		/* Note to self: The framebuffer now needs to be mapped into virtual address space 
+		                 by the kernel before use.
+		*/
+		while (1);
         InitConsole(fb, kParams->console_font);
 		//ClearConsole(0x0);
 		InitMmFromEfi((EFI_MEMORY_DESCRIPTOR*)kParams->mMap, kParams->mMapSize, kParams->mMapDescSize);

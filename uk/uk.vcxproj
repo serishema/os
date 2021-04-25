@@ -127,12 +127,12 @@
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalOptions>/kernel %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>gdt.obj;int_lowlevel.obj</AdditionalDependencies>
+      <AdditionalDependencies>gdt.obj;int_lowlevel.obj;entry.obj</AdditionalDependencies>
       <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
-      <EntryPointSymbol>kernel_main</EntryPointSymbol>
+      <EntryPointSymbol>kernel_start</EntryPointSymbol>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <OptimizeReferences>false</OptimizeReferences>
-      <BaseAddress>0x10000</BaseAddress>
+      <BaseAddress>0xFFFF800000000000</BaseAddress>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -153,15 +153,16 @@
       <OptimizeReferences>false</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalOptions>/kernel %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>gdt.obj;int_lowlevel.obj</AdditionalDependencies>
+      <AdditionalDependencies>gdt.obj;int_lowlevel.obj;entry.obj</AdditionalDependencies>
       <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
-      <EntryPointSymbol>kernel_main</EntryPointSymbol>
+      <EntryPointSymbol>kernel_start</EntryPointSymbol>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
-      <BaseAddress>0x10000</BaseAddress>
+      <BaseAddress>0xFFFF800000000000</BaseAddress>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="console.cpp" />
+    <ClCompile Include="heap.cpp" />
     <ClCompile Include="Interrupt.cpp" />
     <ClCompile Include="paging.cpp" />
     <ClCompile Include="physmem.cpp" />
@@ -170,10 +171,12 @@
   <ItemGroup>
     <ClInclude Include="console.h" />
     <ClInclude Include="efiMemory.h" />
+    <ClInclude Include="heap.h" />
     <ClInclude Include="paging.h" />
     <ClInclude Include="physmem.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="entry.asm" />
     <None Include="gdt.asm" />
     <None Include="int_lowlevel.asm" />
   </ItemGroup>
