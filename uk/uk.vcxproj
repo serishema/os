@@ -165,15 +165,19 @@
     <ClCompile Include="heap.cpp" />
     <ClCompile Include="Interrupt.cpp" />
     <ClCompile Include="paging.cpp" />
+    <ClCompile Include="per_cpu.cpp" />
     <ClCompile Include="physmem.cpp" />
     <ClCompile Include="startup.cpp" />
+    <ClCompile Include="vmspace.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="console.h" />
     <ClInclude Include="efiMemory.h" />
     <ClInclude Include="heap.h" />
     <ClInclude Include="paging.h" />
+    <ClInclude Include="per_cpu.h" />
     <ClInclude Include="physmem.h" />
+    <ClInclude Include="vmspace.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="entry.asm" />

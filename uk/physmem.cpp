@@ -32,6 +32,9 @@ static void FreePageBitmapSet(uint64_t index, bool value) {
 	}
 }
 
+/* Note: the bootloader has already initalized the bitmap.
+   we just need to find it and continue.
+*/
 void InitMmFromEfi(EFI_MEMORY_DESCRIPTOR* mMap, uint64_t mMapSize, uint64_t mMapDescrSize) {
 	uint64_t mMapEntryCount = mMapSize / mMapDescrSize;
 
@@ -48,38 +51,10 @@ void InitMmFromEfi(EFI_MEMORY_DESCRIPTOR* mMap, uint64_t mMapSize, uint64_t mMap
 		}
 	}
 
-	kprint("MM: Largest free segment is ");
-	kprint_hexstring(largestFreeSegSize);
-	kprint(" pages.\n");
-
-	// initalize the bitmap at the base of the largest free memory
-	// segment and set all pages in use.
-	// if we had assert.h we'd assert not NULL and size > 0 here.
-	freePageBitmap = (uint8_t*) largestFreeSegment;
+	freePageBitmap = (uint8_t*) (uint64_t) (largestFreeSegment) + 0xFFFF800024000000; // physical memory is mapped starting here.
 	freePageBitmapSize = largestFreeSegSize / 8 ; // each bit is a page 
 
-	for (int i = 0; i < freePageBitmapSize; i++) {
-		freePageBitmap[i] = 0xff; // set all bits
-	}
-
-	
-	/* We need to take into account the memory that the Used Pages bitmap
-	   takes up. The example that I copied this design from doesn't 
-	   seem to do so. I am going to have to work this out on a peice of paper
-	   so I will end here for today.
-	*/
 	segBase = (uint64_t) freePageBitmap;
-	uint64_t freePageBitmapSizeInPages = (freePageBitmapSize / PAGE_SIZE) + PAGE_SIZE;
-
-
-	for (int i = freePageBitmapSizeInPages; i < largestFreeSegSize; i++) {
-		FreePageBitmapSet(i, false);  // mark the rest of the segment available.
-	}
-
-	freeMemory = largestFreeSegSize - freePageBitmapSizeInPages;
-	kprint("MM: Free memory is ");
-	kprint_hexstring(freeMemory);
-	kprint("pages\n");
 }
 
 void MmFreePhysicalPage(void* pbase) {

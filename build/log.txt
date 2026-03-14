@@ -1,0 +1,118 @@
+[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Master,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+Loading...
+Adding UK.EXE to ramdisk
+Empty Ramdisk case
+Get File Info status 5
+FileInfo Size = 94
+Get File Info status 0
+Get File Info size 94
+filename uk.exe
+File size 15872
+EFI Status from Read 0
+Bytes read 15872
+Added UK.EXE to ramdisk
+Returned from RamDiskAddFile
+GOP located
+Memory Descriptor List:
+EfiBootServicesCode 0 1 
+EfiConventionalMemory 1000 159 
+EfiConventionalMemory 100000 1792 
+EfiACPIMemoryNVS 800000 8 
+EfiConventionalMemory 808000 8 
+EfiACPIMemoryNVS 810000 240 
+EfiBootServicesData 900000 3072 
+EfiConventionalMemory 1500000 240182 
+EfiBootServicesData 3BF36000 32 
+EfiConventionalMemory 3BF56000 10969 
+EfiLoaderData 3EA2F000 3 
+EfiLoaderCode 3EA32000 5 
+EfiConventionalMemory 3EA37000 1 
+EfiLoaderData 3EA38000 4 
+EfiBootServicesData 3EA3C000 254 
+EfiLoaderData 3EB3A000 2 
+EfiBootServicesData 3EB3C000 6 
+EfiConventionalMemory 3EB42000 1 
+EfiLoaderData 3EB43000 1 
+EfiBootServicesData 3EB44000 274 
+EfiBootServicesCode 3EC56000 159 
+EfiBootServicesData 3ECF5000 1 
+EfiBootServicesCode 3ECF6000 89 
+EfiBootServicesData 3ED4F000 11 
+EfiBootServicesCode 3ED5A000 16 
+EfiBootServicesData 3ED6A000 3 
+EfiBootServicesCode 3ED6D000 19 
+EfiBootServicesData 3ED80000 5 
+EfiBootServicesCode 3ED85000 17 
+EfiBootServicesData 3ED96000 2 
+EfiBootServicesCode 3ED98000 20 
+EfiBootServicesData 3EDAC000 4 
+EfiBootServicesCode 3EDB0000 11 
+EfiBootServicesData 3EDBB000 3 
+EfiBootServicesCode 3EDBE000 19 
+EfiBootServicesData 3EDD1000 3 
+EfiBootServicesCode 3EDD4000 3 
+EfiBootServicesData 3EDD7000 2 
+EfiBootServicesCode 3EDD9000 18 
+EfiBootServicesData 3EDEB000 5 
+EfiBootServicesCode 3EDF0000 16 
+EfiBootServicesData 3EE00000 515 
+EfiBootServicesCode 3F003000 103 
+EfiBootServicesData 3F06A000 1 
+EfiBootServicesCode 3F06B000 5 
+EfiBootServicesData 3F070000 5 
+EfiBootServicesCode 3F075000 6 
+EfiBootServicesData 3F07B000 6 
+EfiBootServicesCode 3F081000 19 
+EfiBootServicesData 3F094000 5 
+EfiBootServicesCode 3F099000 19 
+EfiBootServicesData 3F0AC000 4 
+EfiBootServicesCode 3F0B0000 32 
+EfiBootServicesData 3F0D0000 4 
+EfiBootServicesCode 3F0D4000 31 
+EfiBootServicesData 3F0F3000 10 
+EfiBootServicesCode 3F0FD000 30 
+EfiBootServicesData 3F11B000 5 
+EfiBootServicesCode 3F120000 6 
+EfiBootServicesData 3F126000 2 
+EfiBootServicesCode 3F128000 7 
+EfiBootServicesData 3F12F000 1 
+EfiBootServicesCode 3F130000 3 
+EfiBootServicesData 3F133000 3 
+EfiBootServicesCode 3F136000 11 
+EfiBootServicesData 3F141000 3 
+EfiBootServicesCode 3F144000 5 
+EfiBootServicesData 3F149000 3 
+EfiBootServicesCode 3F14C000 17 
+EfiBootServicesData 3F15D000 11 
+EfiBootServicesCode 3F168000 9 
+EfiBootServicesData 3F171000 1024 
+EfiBootServicesCode 3F571000 6 
+EfiBootServicesData 3F577000 1 
+EfiBootServicesCode 3F578000 1 
+EfiBootServicesData 3F579000 2 
+EfiBootServicesCode 3F57B000 20 
+EfiBootServicesData 3F58F000 1 
+EfiBootServicesCode 3F590000 3 
+EfiBootServicesData 3F593000 860 
+EfiRuntimeServicesData 3F8EF000 256 
+EfiRuntimeServicesCode 3F9EF000 256 
+EfiReservedMemoryType 3FAEF000 128 
+EfiACPIReclaimMemory 3FB6F000 16 
+EfiACPIMemoryNVS 3FB7F000 128 
+EfiBootServicesData 3FBFF000 513 
+EfiConventionalMemory 3FE00000 232 
+EfiBootServicesData 3FEE8000 32 
+EfiBootServicesCode 3FF08000 38 
+EfiBootServicesData 3FF2E000 9 
+EfiBootServicesCode 3FF37000 33 
+EfiRuntimeServicesData 3FF58000 32 
+EfiACPIMemoryNVS 3FF78000 136 
+Updating CR3... Done.
+Kernel Loaded Successfully
+PMKernel Virtual Space
+Heap Virtual Space
+Mapped Physical Memory
+Kernel Started
+PF

@@ -78,6 +78,14 @@ Int12StackFaultLl:
     iretq
 
 Int13GeneralProtectionLl:
+    mov dx,03f8h
+    mov al,'G'
+    out dx,al
+    mov al,'P'
+    out dx,al
+    cli 
+    hlt
+    
     iretq
 
 Int14PageFaultLl:

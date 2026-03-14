@@ -72,7 +72,7 @@ typedef struct {
 
 #pragma pack(pop)
 
-PML4_ENTRY* KernelPML4;
+PML4_ENTRY* KernelPML4; /* This will have to go into a per-cpu, per-thread data structure. */
 extern void PrintSerial(const char* str);
 extern void PrintSerialUIntHex(uint64_t value);
 void MmMapPage(uint64_t phys, void* virt);
@@ -83,6 +83,19 @@ static void ZeroPage(void* vaddr) {
 		p[i] = 0;
 	}
 }
+
+/* -=Todo=-: Find the page tables set up by 
+             the bootloader and adjust our
+			 pointers to them so that MmMapPage
+			 will work.
+
+			 MmMapPage will need to be changed
+			 to take into account the higher
+			 half virtual mapping of physical 
+			 memory when setting and getting 
+			 CR3.
+*/
+
 
 /* Identity Map all of ram from EFI memory map.
    once tested this will be moved to the boot

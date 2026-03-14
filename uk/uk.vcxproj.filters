@@ -30,6 +30,15 @@
     <ClCompile Include="paging.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="heap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vmspace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="per_cpu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="console.h">
@@ -44,12 +53,24 @@
     <ClInclude Include="paging.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="heap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="vmspace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="per_cpu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="gdt.asm">
       <Filter>Source Files</Filter>
     </None>
     <None Include="int_lowlevel.asm">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="entry.asm">
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>

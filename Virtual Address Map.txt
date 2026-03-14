@@ -1,0 +1,25 @@
+Virtual Address Map 
+
+------------------------ 0x0000000000000000
+ Null Page (not mapped)
+------------------------ 0x0000000000001000
+User Mode Application 
+    Code and data
+------------------------  variable depending on how many pages allocated for stack at load time.
+   User Mode 
+   Stack 
+------------------------ 0x7FFFFFFFFFFFFFFF
+
+ Non-Coanical Address 
+ Space 
+------------------------ 0xFFFF800000000000
+  Kernel Code
+  and static data 
+  (512Mb)
+------------------------ 0xFFFF800020000000
+  Kernel Stack
+  (64Mb)
+------------------------ 0xFFFF800024000000
+ All physical memory
+ mapped here.
+------------------------ FFFF800024000000 + size of Ram 

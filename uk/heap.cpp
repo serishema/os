@@ -8,6 +8,10 @@
 			  enough space. The idea is that this will
 			  behave something like the non-paged pool
 			  in windows.
+
+			  2/05/2021: Copying this code turned out to be more trouble than
+			  it's worth. 
+			  -=ToDo=-: Grab some graph paper and sketch out a better design.
 */
 #include "heap.h"
 
@@ -59,15 +63,21 @@ void MmHeapFree(void* address) {
 	HeapCombineBackward(segment);
 }
 
-static HEAP_HEADER *HeapSplitNode(HEAP_HEADER* node, uint64_t size) {
+
+/* Note: I am not 100% certian this is correct. */
+static HEAP_HEADER* HeapSplitNode(HEAP_HEADER* node, uint64_t size) {
 	if (size < 0x10) return NULL; // this appears to be to keep allocations 
-	                              // aligned on a 16 byte boundary.
+								  // aligned on a 16 byte boundary.
 	int64_t splitSegLength = node->length - size - sizeof(HEAP_HEADER);
 	if (splitSegLength < 0x10) return NULL;
 
 	HEAP_HEADER* newSplitHdr = (HEAP_HEADER*)((uint64_t)node + size + sizeof(HEAP_HEADER));
 	// insert the new segment into the linked list
-	node->next->prev = newSplitHdr;
+	
+	
+	if (node->next != NULL) {
+		node->next->prev = newSplitHdr;
+	}
 	newSplitHdr->next = node->next;
 	node->next = newSplitHdr;
 	newSplitHdr->prev = node;
@@ -79,6 +89,10 @@ static HEAP_HEADER *HeapSplitNode(HEAP_HEADER* node, uint64_t size) {
 	return newSplitHdr;
 }
 
+/* -=Todo=-: Test the heap with a usermode test harness running under
+             windows as I suspect there is a bug lurking in here.
+			 
+*/
 void* MmHeapAlloc(uint64_t size) {
 	// make allocation 16 byte aligned
 	if (size % 0x10 > 0) {
@@ -99,9 +113,9 @@ void* MmHeapAlloc(uint64_t size) {
 				currentSeg->free = 0;
 				return (void*)((uint64_t)currentSeg + sizeof(HEAP_HEADER));
 			}
-			if (currentSeg->next == NULL) { break; }
-			currentSeg = currentSeg->next;
 		}
+		if (currentSeg->next == NULL) { break; }
+		currentSeg = currentSeg->next;
 	}
 	/* If we get here the non-paged pool is out of memory */
 	return NULL; // fixme: do a panic screen (but video is not initalized yet.)
