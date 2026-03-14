@@ -1,0 +1,3 @@
+[submodule "osbootloader"]
+	path = osbootloader
+	url = https://github.com/serishema/osbootloader.git
